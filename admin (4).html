@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Admin · Pavithra S. Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F8FAFC; --card: #FFFFFF; --primary: #0F172A; --accent: #0D9488; --accent-dark: #005049;
+    --accent-soft: #F0FDFA; --body: #334155; --muted: #64748B; --border: #E2E8F0; --danger: #B91C1C;
+    --font-h: 'Plus Jakarta Sans', system-ui, sans-serif; --font-b: 'Inter', system-ui, sans-serif; --font-m: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-b); background: var(--bg); color: var(--body); font-size: 15px; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-h); color: var(--primary); margin: 0; }
+  h1 { font-size: 26px; } h2 { font-size: 20px; } h3 { font-size: 16px; }
+  button, input, select, textarea { font: inherit; }
+  .hidden { display: none !important; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--primary); font-weight: 600; font-size: 13px; cursor: pointer; }
+  .btn:hover { border-color: #CBD5E1; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-danger { color: var(--danger); border-color: #FECACA; }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-sm { padding: 5px 9px; font-size: 12px; }
+  input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--primary); }
+  input[type=file] { padding: 6px; font-size: 13px; }
+  textarea { min-height: 80px; resize: vertical; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 5px; }
+  .field { margin-bottom: 14px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .eyebrow { font-family: var(--font-m); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); }
+  .notice { padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: none; }
+  .notice.show { display: block; }
+  .notice.error { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; }
+  .notice.success { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .notice.info { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #99F6E4; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 11px; color: var(--muted); font-family: var(--font-m); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+  th[data-sort] { cursor: pointer; user-select: none; }
+  .row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .chip { display: inline-block; padding: 3px 8px; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 6px; font-family: var(--font-m); font-size: 11px; margin: 2px; }
+  .progress { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+  .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .muted { color: var(--muted); }
+  .thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #F1F5F9; }
+  .file-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .file-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
+  .file-item a { color: var(--accent-dark); }
+  .file-item.pending { border-style: dashed; color: var(--muted); }
+  a.link { color: var(--accent-dark); }
+  /* Login */
+  .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .login-card { width: 100%; max-width: 400px; padding: 32px; }
+  /* Layout */
+  .app { display: none; min-height: 100vh; }
+  .app.show { display: grid; grid-template-columns: 240px 1fr; }
+  .sidebar { background: var(--primary); color: #CBD5E1; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .sidebar h2 { color: #fff; font-size: 16px; margin-bottom: 18px; padding: 0 8px; }
+  .nav-btn { background: none; border: 0; color: #CBD5E1; text-align: left; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .nav-btn:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .nav-btn.active { background: rgba(13,148,136,.25); color: #fff; }
+  .main { padding: 28px 32px; min-width: 0; }
+  .view-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .stat .num { font-family: var(--font-h); font-size: 28px; font-weight: 700; color: var(--primary); margin-top: 6px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .form-grid .wide { grid-column: 1 / -1; }
+  .section-gap { margin-top: 20px; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .toolbar input { max-width: 320px; }
+  @media (max-width: 900px) {
+    .app.show { grid-template-columns: 1fr; }
+    .sidebar { flex-direction: row; flex-wrap: wrap; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .grid-2, .form-grid { grid-template-columns: 1fr; }
+    .main { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================= LOGIN ========================= -->
+<div class="login-wrap" id="loginView">
+  <div class="card login-card">
+    <span class="eyebrow">Private area</span>
+    <h2 style="margin: 8px 0 18px;">Admin Login</h2>
+    <div class="notice error" id="loginError"></div>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" /></div>
+      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" /></div>
+      <button class="btn btn-primary" id="loginBtn" type="submit" style="width:100%;justify-content:center;">Log in</button>
+    </form>
+  </div>
+</div>
+
+<!-- ========================= DASHBOARD ========================= -->
+<div class="app" id="appView">
+  <aside class="sidebar">
+    <h2>Portfolio Admin</h2>
+    <button class="nav-btn active" data-view="overview">Overview</button>
+    <button class="nav-btn" data-view="profile">Profile Management</button>
+    <button class="nav-btn" data-view="projects">Projects</button>
+    <button class="nav-btn" data-view="certifications">Certifications</button>
+    <button class="nav-btn" data-view="achievements">Achievements</button>
+    <button class="nav-btn" data-view="skills">Skills</button>
+    <button class="nav-btn" data-view="contacts">Contact Responses</button>
+    <button class="nav-btn" data-view="settings">Settings</button>
+    <button class="nav-btn" id="logoutBtn" style="margin-top:auto;">Logout</button>
+  </aside>
+
+  <main class="main">
+    <div class="notice" id="globalNotice"></div>
+
+    <!-- Overview -->
+    <section data-section="overview">
+      <div class="view-head"><h1>Overview</h1><button class="btn" data-action="refresh-all">Refresh</button></div>
+      <div class="stats" id="statsGrid"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Recent contact enquiries</h3>
+          <table><thead><tr><th>Timestamp</th><th>Name</th><th>Email</th></tr></thead><tbody id="recentContacts"></tbody></table>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Uploaded files</h3>
+          <ul id="recentFiles" style="padding-left:18px;margin:0;"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section data-section="profile" class="hidden">
+      <div class="view-head"><h1>Profile Management</h1></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Profile details</h3>
+          <form id="profileForm">
+            <div class="field"><label for="p-name">Name</label><input id="p-name" name="name" /></div>
+            <div class="field"><label for="p-intro">Introduction</label><textarea id="p-intro" name="intro"></textarea></div>
+            <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email" /></div>
+            <div class="field"><label for="p-phone">Phone</label><input id="p-phone" name="phone" /></div>
+            <div class="field"><label for="p-linkedin">LinkedIn URL</label><input id="p-linkedin" name="linkedin" type="url" /></div>
+            <button class="btn btn-accent" type="submit">Save profile details</button>
+          </form>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="margin-bottom:12px;">Profile photograph</h3>
+            <div id="photoPreview"></div>
+            <div class="row-actions section-gap">
+              <label class="btn btn-sm" style="cursor:pointer;">Upload / replace
+                <input type="file" class="hidden" accept=".png,.jpg,.jpeg,.webp" data-profile-file="photo" data-kind="profile" />
+              </label>
+              <button class="btn btn-sm btn-danger" data-action="profile-remove" data-field="photo" id="photoRemove">Remove</button>
+            </div>
+          </div>
+          <div class="card section-gap">
+            <h3 style="margin-bottom:12px;">Resume</h3>
+            <p id="resumeInfo" style="margin:0 0 12px;"></p>
+            <div class="row-actions">
+              <label class="btn btn-sm" style="cursor:pointer;">Upload / replace
+                <input type="file" class="hidden" accept=".pdf,.doc,.docx" data-profile-file="resume" data-kind="resume" />
+              </label>
+              <button class="btn btn-sm btn-danger" data-action="profile-remove" data-field="resume" id="resumeRemove">Remove</button>
+            </div>
+          </div>
+          <div class="progress hidden" id="profileProgress"><div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section data-section="projects" class="hidden">
+      <div class="view-head"><h1>Projects</h1><button class="btn btn-accent" data-action="add" data-entity="Projects">+ Add project</button></div>
+      <div class="card" id="list-Projects"></div>
+      <div class="card hidden section-gap" id="form-Projects"></div>
+    </section>
+
+    <!-- Certifications -->
+    <section data-section="certifications" class="hidden">
+      <div class="view-head"><h1>Certifications</h1><button class="btn btn-accent" data-action="add" data-entity="Certifications">+ Add certificate</button></div>
+      <div class="card" id="list-Certifications"></div>
+      <div class="card hidden section-gap" id="form-Certifications"></div>
+    </section>
+
+    <!-- Achievements -->
+    <section data-section="achievements" class="hidden">
+      <div class="view-head"><h1>Achievements</h1><button class="btn btn-accent" data-action="add" data-entity="Achievements">+ Add achievement</button></div>
+      <div class="card" id="list-Achievements"></div>
+      <div class="card hidden section-gap" id="form-Achievements"></div>
+    </section>
+
+    <!-- Skills -->
+    <section data-section="skills" class="hidden">
+      <div class="view-head"><h1>Skills</h1></div>
+      <div class="grid-2">
+        <div>
+          <div id="skillCategories"></div>
+        </div>
+        <div class="card" style="align-self:start;">
+          <h3 style="margin-bottom:14px;">Add a skill</h3>
+          <form id="skillForm">
+            <div class="field">
+              <label for="skillCategory">Category (choose existing or type a new one)</label>
+              <input id="skillCategory" list="skillCategoryList" required />
+              <datalist id="skillCategoryList"></datalist>
+            </div>
+            <div class="field"><label for="skillName">Skill name</label><input id="skillName" required /></div>
+            <button class="btn btn-accent" type="submit">Add skill</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section data-section="contacts" class="hidden">
+      <div class="view-head"><h1>Contact Responses</h1></div>
+      <div class="toolbar">
+        <input id="contactSearch" type="search" placeholder="Search name, email, phone, date…" />
+        <button class="btn" id="contactRefresh">Refresh</button>
+        <button class="btn" id="contactExport">Export CSV</button>
+        <span class="muted" id="contactCount"></span>
+      </div>
+      <div class="card" style="padding:0;overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="timestamp" data-label="Timestamp">Timestamp</th>
+              <th data-sort="name" data-label="Name">Name</th>
+              <th data-sort="email" data-label="Email">Email</th>
+              <th data-sort="phone" data-label="Phone">Phone</th>
+            </tr>
+          </thead>
+          <tbody id="contactsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section data-section="settings" class="hidden">
+      <div class="view-head"><h1>Settings</h1></div>
+      <div class="card" style="max-width:720px;">
+        <h3 style="margin-bottom:10px;">Session</h3>
+        <p class="muted" style="margin-top:0;">Your session ends after 2 hours without activity. Logging out ends it immediately.</p>
+        <button class="btn btn-danger" data-action="logout">Log out</button>
+        <h3 style="margin:24px 0 10px;">Upload rules</h3>
+        <p class="muted" style="margin-top:0;">Maximum 10 MB per file. Allowed: PDF, DOC, DOCX (documents) and PNG, JPG, JPEG, WEBP (images). Profile photographs accept images only; resumes accept PDF, DOC and DOCX only.</p>
+        <h3 style="margin:24px 0 10px;">Change admin password</h3>
+        <form id="passwordForm">
+          <div class="field"><label for="pw-current">Current password</label><input id="pw-current" type="password" autocomplete="current-password" /></div>
+          <div class="field"><label for="pw-new">New password (at least 12 characters)</label><input id="pw-new" type="password" autocomplete="new-password" /></div>
+          <div class="field"><label for="pw-confirm">Confirm new password</label><input id="pw-confirm" type="password" autocomplete="new-password" /></div>
+          <button class="btn btn-accent" type="submit">Change password</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- CONFIG ---------- */
+  // Deployed Apps Script Web App URL (backend/Code.gs).
+  // After redeploying a new version, the URL stays the same.
+  const API_URL = "https://script.google.com/macros/s/AKfycbztaj-H3v8hp2zmebTBF26Hks1NgQOMarqNqWE3RNojtDwgovLZtmqeNP46sFzd-LP7/exec";
+  const MAX_BYTES = 10 * 1024 * 1024;
+
+  /*
+   * Collection definitions. "from" maps a public record to form values and files.
+   * text: form fields. files: upload fields (single or multi).
+   */
+  const COLL = {
+    Projects: {
+      key: 'projects', label: 'project', plural: 'projects', idKey: 'ProjectID', reorder: true,
+      heads: ['Project', 'Short description', 'Attachments'],
+      row: function (p) {
+        return [
+          (p.thumbnail ? '<img class="thumb" src="' + esc(p.thumbnail.imageUrl) + '" alt="" /> ' : '') + '<strong>' + esc(p.title) + '</strong>',
+          esc(p.shortDescription),
+          p.attachments.length + ' file(s)'
+        ];
+      },
+      from: function (p) {
+        return {
+          values: {
+            ProjectID: p.id, Title: p.title, ShortDescription: p.shortDescription, FullDescription: p.fullDescription,
+            Tools: (p.tools || []).join(', '), Objectives: p.objectives, Methodology: p.methodology, Findings: p.findings,
+            ExternalURL: p.externalUrl, GitHubURL: p.githubUrl
+          },
+          files: { ThumbnailFileID: p.thumbnail ? [p.thumbnail] : [], Attachments: p.attachments }
+        };
+      },
+      text: [
+        { k: 'Title', l: 'Project title', req: true },
+        { k: 'ShortDescription', l: 'Short description', req: true, ta: true },
+        { k: 'FullDescription', l: 'Full description', ta: true, wide: true },
+        { k: 'Tools', l: 'Tools & technologies (comma-separated)', wide: true },
+        { k: 'Objectives', l: 'Project objectives', ta: true },
+        { k: 'Methodology', l: 'Methodology', ta: true },
+        { k: 'Findings', l: 'Key findings', ta: true },
+        { k: 'ExternalURL', l: 'External URL (optional)', type: 'url' },
+        { k: 'GitHubURL', l: 'GitHub URL (optional)', type: 'url' }
+      ],
+      files: [
+        { k: 'ThumbnailFileID', l: 'Thumbnail image (optional)', kind: 'project', accept: '.png,.jpg,.jpeg,.webp', multi: false },
+        { k: 'Attachments', l: 'Screenshots and documents (optional)', kind: 'project', accept: '.png,.jpg,.jpeg,.webp,.pdf,.doc,.docx', multi: true }
+      ]
+    },
+    Certifications: {
+      key: 'certificates', label: 'certificate', plural: 'certificates', idKey: 'CertificateID', reorder: false,
+      heads: ['Title', 'Organization', 'Date / file'],
+      row: function (c) {
+        return [
+          '<strong>' + esc(c.title || 'Untitled') + '</strong>',
+          esc(c.organization),
+          esc(c.date) + (c.file ? ' · <a class="link" href="' + esc(c.file.previewUrl) + '" target="_blank" rel="noopener">Preview</a> · <a class="link" href="' + esc(c.file.downloadUrl) + '" target="_blank" rel="noopener">Download</a>' : '')
+        ];
+      },
+      from: function (c) {
+        return {
+          values: { CertificateID: c.id, Title: c.title, Organization: c.organization, Date: c.date, Description: c.description },
+          files: { FileID: c.file ? [c.file] : [] }
+        };
+      },
+      text: [
+        { k: 'Title', l: 'Certificate title' },
+        { k: 'Organization', l: 'Issuing organization' },
+        { k: 'Date', l: 'Completion date', type: 'date' },
+        { k: 'Description', l: 'Description (optional)', ta: true, wide: true }
+      ],
+      files: [
+        { k: 'FileID', l: 'Certificate file (PDF, DOC, DOCX, PNG, JPG, JPEG, WEBP)', kind: 'certificate', accept: '.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp', multi: false, required: true }
+      ]
+    },
+    Achievements: {
+      key: 'achievements', label: 'achievement', plural: 'achievements', idKey: 'AchievementID', reorder: true,
+      heads: ['Title', 'Date', 'Files'],
+      row: function (a) { return ['<strong>' + esc(a.title) + '</strong>', esc(a.date), a.files.length + ' file(s)']; },
+      from: function (a) {
+        return {
+          values: { AchievementID: a.id, Title: a.title, Date: a.date, Description: a.description },
+          files: { FileIDs: a.files }
+        };
+      },
+      text: [
+        { k: 'Title', l: 'Achievement title', req: true },
+        { k: 'Date', l: 'Date', type: 'text' },
+        { k: 'Description', l: 'Description', ta: true, wide: true }
+      ],
+      files: [
+        { k: 'FileIDs', l: 'Photographs or documents (optional)', kind: 'achievement', accept: '.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp', multi: true }
+      ]
+    }
+  };
+
+  const state = {
+    token: sessionStorage.getItem('pAdminToken') || '',
+    content: null,
+    contacts: [],
+    editing: null,        // { name, id }
+    formFiles: {},        // existing/kept files per upload field
+    pending: {},          // files chosen but not uploaded yet
+    contactSort: { key: 'timestamp', dir: -1 },
+    contactQuery: ''
+  };
+
+  /* ---------- HELPERS ---------- */
+  const $ = function (s, r) { return (r || document).querySelector(s); };
+  const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function showMsg(type, msg, targetId) {
+    const n = $(targetId || '#globalNotice');
+    n.className = 'notice show ' + type;
+    n.textContent = msg;
+  }
+
+  function clearMsg(targetId) {
+    const n = $(targetId || '#globalNotice');
+    n.className = 'notice';
+    n.textContent = '';
+  }
+
+  function setBar(bar, pct) {
+    bar.classList.remove('hidden');
+    bar.firstElementChild.style.width = pct + '%';
+  }
+
+  function fileLinks(f) {
+    if (!f || !f.previewUrl) return '';
+    return ' <a class="link" href="' + esc(f.previewUrl) + '" target="_blank" rel="noopener">Preview</a>';
+  }
+
+  /* ---------- API ---------- */
+  function unwrap(json) {
+    if (!json.success) {
+      if (/Session expired|Not logged in/i.test(json.error || '')) {
+        forceLogout('Your session has expired. Please log in again.');
+      }
+      throw new Error(json.error || 'Request failed.');
+    }
+    return json.data;
+  }
+
+  async function api(action, body) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action: action, token: state.token }, body || {}))
+    });
+    return unwrap(await res.json());
+  }
+
+  function readBase64(file) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result).split(',')[1]); };
+      reader.onerror = function () { reject(new Error('Could not read ' + file.name)); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /** Uploads one file to Drive via the backend and reports progress (0–100). */
+  async function uploadFile(file, kind, onProgress) {
+    if (file.size > MAX_BYTES) throw new Error(file.name + ' is larger than 10 MB.');
+    const data = await readBase64(file);
+    return new Promise(function (resolve, reject) {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', API_URL);
+      xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+      // No upload progress listener: it makes the browser send a CORS preflight request,
+      // which Apps Script cannot answer, so the upload would fail for every file size.
+      if (onProgress) onProgress(50);
+      xhr.onload = function () {
+        let json;
+        try { json = JSON.parse(xhr.responseText); } catch (err) {
+          return reject(new Error('Unexpected server response while uploading ' + file.name + '.'));
+        }
+        if (json.success) return resolve(json.data);
+        if (/Session expired|Not logged in/i.test(json.error || '')) forceLogout('Your session has expired. Please log in again.');
+        reject(new Error(json.error || 'Upload failed.'));
+      };
+      xhr.onerror = function () {
+        console.error('Upload failed', { file: file.name, sizeBytes: file.size, status: xhr.status, response: xhr.responseText });
+        reject(new Error('Upload of ' + file.name + ' did not reach the server (' + (file.size / 1048576).toFixed(1) + ' MB). ' +
+          'Try a smaller file first. If small files also fail, check that the web app is deployed with "Anyone" access and that the latest version is deployed.'));
+      };
+      xhr.ontimeout = function () {
+        reject(new Error('Upload of ' + file.name + ' timed out. Try a smaller file or a faster connection.'));
+      };
+      xhr.timeout = 120000;
+      xhr.send(JSON.stringify({ action: 'uploadAsset', token: state.token, kind: kind, fileName: file.name, data: data }));
+    });
+  }
+
+  /* ---------- AUTH & NAVIGATION ---------- */
+  function forceLogout(msg) {
+    state.token = '';
+    sessionStorage.removeItem('pAdminToken');
+    $('#appView').classList.remove('show');
+    $('#loginView').classList.remove('hidden');
+    if (msg) showMsg('error', msg, '#loginError');
+  }
+
+  async function logout() {
+    try { if (state.token) await api('logout'); } catch (err) { /* ignore */ }
+    forceLogout('');
+    showMsg('success', 'You have been logged out.', '#loginError');
+  }
+
+  async function enterApp() {
+    $('#loginView').classList.add('hidden');
+    $('#appView').classList.add('show');
+    clearMsg('#loginError');
+    await loadAll();
+    showView('overview');
+  }
+
+  function showView(name) {
+    $$('.nav-btn[data-view]').forEach(function (b) { b.classList.toggle('active', b.dataset.view === name); });
+    $$('[data-section]').forEach(function (s) { s.classList.toggle('hidden', s.dataset.section !== name); });
+    clearMsg();
+  }
+
+  /* ---------- DATA LOADING ---------- */
+  async function refreshContent() { state.content = await api('getPublicContent'); }
+  async function refreshContacts() { state.contacts = await api('getContacts'); }
+
+  async function loadAll() {
+    await Promise.all([refreshContent(), refreshContacts()]);
+    renderAll();
+  }
+
+  function renderAll() {
+    renderOverview();
+    renderProfile();
+    Object.keys(COLL).forEach(renderCollection);
+    renderSkills();
+    renderContacts();
+  }
+
+  /* ---------- OVERVIEW ---------- */
+  function renderOverview() {
+    const c = state.content;
+    const stats = [
+      ['Projects', c.projects.length],
+      ['Certificates', c.certificates.length],
+      ['Achievements', c.achievements.length],
+      ['Contact submissions', state.contacts.length]
+    ];
+    $('#statsGrid').innerHTML = stats.map(function (s) {
+      return '<div class="card stat"><div class="eyebrow">' + s[0] + '</div><div class="num">' + s[1] + '</div></div>';
+    }).join('');
+
+    $('#recentContacts').innerHTML = state.contacts.slice(0, 5).map(function (r) {
+      return '<tr><td>' + esc(r.timestamp) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.email) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" class="muted">No contact submissions yet.</td></tr>';
+
+    const files = [];
+    c.projects.forEach(function (p) {
+      if (p.thumbnail) files.push({ label: p.title, type: 'Project thumbnail', file: p.thumbnail });
+      p.attachments.forEach(function (f) { files.push({ label: p.title, type: 'Project attachment', file: f }); });
+    });
+    c.certificates.forEach(function (x) { if (x.file) files.push({ label: x.title || x.file.name, type: 'Certificate', file: x.file }); });
+    c.achievements.forEach(function (a) { a.files.forEach(function (f) { files.push({ label: a.title, type: 'Achievement file', file: f }); }); });
+
+    $('#recentFiles').innerHTML = files.slice(0, 8).map(function (f) {
+      return '<li style="margin-bottom:6px;">' + esc(f.label) + ' <span class="muted">(' + esc(f.type) + ')</span>' + fileLinks(f.file) + '</li>';
+    }).join('') || '<li class="muted">No files uploaded yet.</li>';
+  }
+
+  /* ---------- PROFILE ---------- */
+  function renderProfile() {
+    const p = state.content.profile;
+    const form = $('#profileForm');
+    ['name', 'intro', 'email', 'phone', 'linkedin'].forEach(function (k) {
+      if (document.activeElement !== form.elements[k]) form.elements[k].value = p[k] || '';
+    });
+    $('#photoPreview').innerHTML = p.photo
+      ? '<img src="' + esc(p.photo.imageUrl) + '" alt="Current profile photograph" style="width:160px;height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" />'
+      : '<div class="muted" style="width:160px;height:200px;border:1px dashed #CBD5E1;border-radius:10px;display:flex;align-items:center;justify-content:center;">No photograph</div>';
+    $('#photoRemove').disabled = !p.photo;
+    $('#resumeInfo').innerHTML = p.resume
+      ? esc(p.resume.name) + fileLinks(p.resume) + ' · <a class="link" href="' + esc(p.resume.downloadUrl) + '" target="_blank" rel="noopener">Download</a>'
+      : '<span class="muted">No resume uploaded.</span>';
+    $('#resumeRemove').disabled = !p.resume;
+  }
+
+  async function saveProfile(e) {
+    e.preventDefault();
+    const form = e.target;
+    const fields = {};
+    ['name', 'intro', 'email', 'phone', 'linkedin'].forEach(function (k) { fields[k] = form.elements[k].value.trim(); });
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      await api('updateProfile', { fields: fields });
+      showMsg('success', 'Profile details saved.');
+      await refreshContent();
+      renderAll();
+    } catch (err) {
+      showMsg('error', err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function handleProfileUpload(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    const field = input.dataset.profileFile;
+    const bar = $('#profileProgress');
+    setBar(bar, 0);
+    try {
+      const up = await uploadFile(file, input.dataset.kind, function (pct) { setBar(bar, pct); });
+      await api('setProfileFile', { field: field, file: up });
+      showMsg('success', (field === 'photo' ? 'Profile photograph' : 'Resume') + ' saved.');
+      await refreshContent();
+      renderAll();
+    } catch (err) {
+      showMsg('error', err.message);
+    } finally {
+      bar.classList.add('hidden');
+    }
+  }
+
+  async function removeProfileFile(field) {
+    const label = field === 'photo' ? 'profile photograph' : 'resume';
+    if (!confirm('Remove the ' + label + ' from the website and delete its file from Google Drive?')) return;
+    try {
+      await api('removeProfileFile', { field: field });
+      showMsg('success', 'The ' + label + ' has been removed.');
+      await refreshContent();
+      renderAll();
+    } catch (err) {
+      showMsg('error', err.message);
+    }
+  }
+
+  /* ---------- COLLECTIONS ---------- */
+  function renderCollection(name) {
+    const cfg = COLL[name];
+    const items = state.content[cfg.key];
+    const box = $('#list-' + name);
+    if (!items.length) {
+      box.innerHTML = '<p class="muted" style="margin:0;">No ' + cfg.plural + ' yet. Use the “Add” button to create one.</p>';
+      return;
+    }
+    box.innerHTML = '<div style="overflow-x:auto;"><table><thead><tr>' +
+      cfg.heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '<th>Actions</th></tr></thead><tbody>' +
+      items.map(function (it, i) {
+        const cells = cfg.row(it).map(function (c) { return '<td>' + c + '</td>'; }).join('');
+        const move = cfg.reorder
+          ? '<button class="btn btn-sm" data-action="move" data-entity="' + name + '" data-dir="-1" data-index="' + i + '" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+            '<button class="btn btn-sm" data-action="move" data-entity="' + name + '" data-dir="1" data-index="' + i + '" ' + (i === items.length - 1 ? 'disabled' : '') + '>↓</button>'
+          : '';
+        return '<tr>' + cells + '<td><div class="row-actions">' +
+          '<button class="btn btn-sm" data-action="edit" data-entity="' + name + '" data-id="' + esc(it.id) + '">Edit</button>' +
+          move +
+          '<button class="btn btn-sm btn-danger" data-action="delete" data-entity="' + name + '" data-id="' + esc(it.id) + '">Delete</button>' +
+          '</div></td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function findItem(name, id) {
+    return state.content[COLL[name].key].find(function (it) { return it.id === id; }) || null;
+  }
+
+  function openForm(name, item) {
+    const cfg = COLL[name];
+    const data = item ? cfg.from(item) : { values: {}, files: {} };
+    state.editing = { name: name, id: item ? item.id : null };
+    state.formFiles = {};
+    state.pending = {};
+    cfg.files.forEach(function (f) { state.formFiles[f.k] = (data.files[f.k] || []).slice(); });
+
+    const box = $('#form-' + name);
+    box.innerHTML =
+      '<div class="view-head" style="margin-bottom:14px;"><h2>' + (item ? 'Edit ' : 'Add ') + cfg.label + '</h2>' +
+      '<button type="button" class="btn btn-sm" data-action="cancel" data-entity="' + name + '">Cancel</button></div>' +
+      '<form id="entityForm" class="form-grid">' +
+      cfg.text.map(function (f) {
+        const v = esc(data.values[f.k] || '');
+        const input = f.ta
+          ? '<textarea id="f-' + f.k + '" name="' + f.k + '">' + v + '</textarea>'
+          : '<input id="f-' + f.k + '" name="' + f.k + '" type="' + (f.type || 'text') + '" value="' + v + '" />';
+        return '<div class="field ' + (f.wide ? 'wide' : '') + '" style="margin:0;"><label for="f-' + f.k + '">' + f.l + (f.req ? ' *' : '') + '</label>' + input + '</div>';
+      }).join('') +
+      cfg.files.map(function (f) {
+        return '<div class="field wide" style="margin:0;"><label>' + f.l + '</label>' +
+          '<input type="file" data-pick-key="' + f.k + '" accept="' + f.accept + '" ' + (f.multi ? 'multiple' : '') + ' />' +
+          '<div class="file-list" id="files-' + f.k + '"></div></div>';
+      }).join('') +
+      '<div class="wide"><div class="notice" id="formNotice"></div><div class="progress hidden" id="formProgress"><div></div></div></div>' +
+      '<div class="wide"><button class="btn btn-accent" type="submit" id="saveBtn">' + (item ? 'Save changes' : 'Create') + '</button></div>' +
+      '</form>';
+    box.classList.remove('hidden');
+    cfg.files.forEach(function (f) { renderFormFiles(f.k); });
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeForm(name) {
+    $('#form-' + name).classList.add('hidden');
+    $('#form-' + name).innerHTML = '';
+    state.editing = null;
+    state.pending = {};
+  }
+
+  function renderFormFiles(key) {
+    const box = $('#files-' + key);
+    if (!box) return;
+    const kept = (state.formFiles[key] || []).map(function (f, i) {
+      return '<div class="file-item"><span>' + esc(f.name || f.fileId) + fileLinks(f) + '</span>' +
+        '<button type="button" class="btn btn-sm btn-danger" data-action="remove-file" data-key="' + key + '" data-idx="' + i + '">Remove</button></div>';
+    }).join('');
+    const pending = (state.pending[key] || []).map(function (f) {
+      return '<div class="file-item pending"><span>' + esc(f.name) + ' (will upload on save)</span></div>';
+    }).join('');
+    box.innerHTML = kept + pending;
+  }
+
+  function setFormMsg(type, msg) {
+    const n = $('#formNotice');
+    if (!n) return;
+    n.className = 'notice show ' + type;
+    n.textContent = msg;
+  }
+
+  async function saveEntity(e) {
+    e.preventDefault();
+    const name = state.editing && state.editing.name;
+    if (!name) return;
+    const cfg = COLL[name];
+    const data = {};
+    cfg.text.forEach(function (f) { data[f.k] = $('#f-' + f.k).value.trim(); });
+    const missing = cfg.text.filter(function (f) { return f.req && !data[f.k]; });
+    if (missing.length) { setFormMsg('error', missing[0].l + ' is required.'); return; }
+    if (state.editing.id) data[cfg.idKey] = state.editing.id;
+
+    const btn = $('#saveBtn');
+    btn.disabled = true;
+    const bar = $('#formProgress');
+    try {
+      for (const f of cfg.files) {
+        const chosen = state.pending[f.k] || [];
+        const uploaded = [];
+        for (const file of chosen) {
+          setFormMsg('info', 'Uploading ' + file.name + '…');
+          setBar(bar, 0);
+          uploaded.push(await uploadFile(file, f.kind, function (pct) { setBar(bar, pct); }));
+        }
+        bar.classList.add('hidden');
+        const kept = state.formFiles[f.k] || [];
+        if (f.multi) {
+          data[f.k] = kept.concat(uploaded);
+        } else {
+          if (f.required && !kept.length && !uploaded.length) throw new Error(f.l + ' is required.');
+          const chosenFile = uploaded[uploaded.length - 1] || kept[0] || '';
+          data[f.k] = chosenFile;
+          if (name === 'Certifications' && chosenFile && chosenFile.name) {
+            data.FileName = chosenFile.name;
+            data.MimeType = chosenFile.mimeType;
+          }
+        }
+      }
+
+      setFormMsg('info', 'Saving…');
+      await api(state.editing.id ? 'update' : 'create', { entity: name, data: data });
+      showMsg('success', cfg.label.charAt(0).toUpperCase() + cfg.label.slice(1) + ' saved.');
+      closeForm(name);
+      await refreshContent();
+      renderAll();
+    } catch (err) {
+      setFormMsg('error', err.message);
+    } finally {
+      btn.disabled = false;
+      bar.classList.add('hidden');
+    }
+  }
+
+  async function deleteItem(name, id) {
+    const item = findItem(name, id);
+    const cfg = COLL[name];
+    const title = item ? (item.title || 'this entry') : 'this entry';
+    if (!confirm('Delete "' + title + '"? Its metadata and all associated files in Google Drive will be removed. This cannot be undone.')) return;
+    try {
+      await api('delete', { entity: name, id: id });
+      if (state.editing && state.editing.name === name && state.editing.id === id) closeForm(name);
+      showMsg('success', 'Deleted.');
+      await refreshContent();
+      renderAll();
+    } catch (err) {
+      showMsg('error', err.message);
+    }
+  }
+
+  async function moveItem(name, index, dir) {
+    const items = state.content[COLL[name].key].slice();
+    const target = index + dir;
+    if (target < 0 || target >= items.length) return;
+    const tmp = items[index]; items[index] = items[target]; items[target] = tmp;
+    try {
+      await api('reorder', { entity: name, ids: items.map(function (i) { return i.id; }) });
+      await refreshContent();
+      renderAll();
+    } catch (err) {
+      showMsg('error', err.message);
+    }
+  }
+
+  /* ---------- SKILLS ---------- */
+  function renderSkills() {
+    const cats = state.content.skills;
+    $('#skillCategories').innerHTML = cats.length ? cats.map(function (c, i) {
+      return '<div class="card" style="margin-bottom:14px;">' +
+        '<div class="view-head" style="margin-bottom:10px;"><h3>' + esc(c.name) + '</h3><div class="row-actions">' +
+        '<button class="btn btn-sm" data-action="skill-rename" data-name="' + esc(c.name) + '">Rename</button>' +
+        '<button class="btn btn-sm" data-action="skill-move" data-index="' + i + '" data-dir="-1" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+        '<button class="btn btn-sm" data-action="skill-move" data-index="' + i + '" data-dir="1" ' + (i === cats.length - 1 ? 'disabled' : '') + '>↓</button>' +
+        '</div></div>' +
+        '<div>' + c.skills.map(function (s) {
+          return '<span class="chip" style="font-size:12px;padding:5px 8px;">' + esc(s.name) +
+            ' <button data-action="skill-edit" data-id="' + esc(s.id) + '" data-name="' + esc(s.name) + '" style="border:0;background:none;cursor:pointer;color:var(--accent-dark);">edit</button>' +
+            ' <button data-action="skill-delete" data-id="' + esc(s.id) + '" style="border:0;background:none;cursor:pointer;color:var(--danger);">×</button></span>';
+        }).join('') + '</div></div>';
+      }).join('') : '<p class="muted">No skills yet. Add one using the form.</p>';
+
+    $('#skillCategoryList').innerHTML = cats.map(function (c) { return '<option value="' + esc(c.name) + '"></option>'; }).join('');
+  }
+
+  async function addSkill(e) {
+    e.preventDefault();
+    const category = $('#skillCategory').value.trim();
+    const skillName = $('#skillName').value.trim();
+    if (!category || !skillName) return;
+    try {
+      await api('create', { entity: 'Skills', data: { Category: category, SkillName: skillName } });
+      $('#skillName').value = '';
+      showMsg('success', 'Skill added.');
+      await refreshContent();
+      renderAll();
+    } catch (err) {
+      showMsg('error', err.message);
+    }
+  }
+
+  async function skillAction(action, t) {
+    try {
+      if (action === 'skill-edit') {
+        const newName = prompt('New skill name:', t.dataset.name);
+        if (!newName || !newName.trim() || newName.trim() === t.dataset.name) return;
+        await api('update', { entity: 'Skills', data: { SkillID: t.dataset.id, SkillName: newName.trim() } });
+      } else if (action === 'skill-delete') {
+        if (!confirm('Delete this skill?')) return;
+        await api('delete', { entity: 'Skills', id: t.dataset.id });
+      } else if (action === 'skill-rename') {
+        const oldName = t.dataset.name;
+        const newName = prompt('New category name:', oldName);
+        if (!newName || !newName.trim() || newName.trim() === oldName) return;
+        await api('renameSkillCategory', { from: oldName, to: newName.trim() });
+      } else if (action === 'skill-move') {
+        const names = state.content.skills.map(function (c) { return c.name; });
+        const i = Number(t.dataset.index), dir = Number(t.dataset.dir), j = i + dir;
+        if (j < 0 || j >= names.length) return;
+        const tmp = names[i]; names[i] = names[j]; names[j] = tmp;
+        await api('reorderSkillCategories', { order: names });
+      }
+      showMsg('success', 'Skills updated.');
+      await refreshContent();
+      renderAll();
+    } catch (err) {
+      showMsg('error', err.message);
+    }
+  }
+
+  /* ---------- CONTACTS ---------- */
+  function filteredContacts() {
+    const q = state.contactQuery.toLowerCase();
+    const sk = state.contactSort.key;
+    const dir = state.contactSort.dir;
+    return state.contacts
+      .filter(function (r) {
+        return !q || [r.name, r.email, r.phone, r.timestamp].join(' ').toLowerCase().indexOf(q) !== -1;
+      })
+      .slice()
+      .sort(function (a, b) {
+        return String(a[sk] || '').localeCompare(String(b[sk] || ''), undefined, { numeric: true }) * dir;
+      });
+  }
+
+  function renderContacts() {
+    const rows = filteredContacts();
+    $('#contactsBody').innerHTML = rows.map(function (r) {
+      return '<tr><td>' + esc(r.timestamp) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.email) + '</td><td>' + esc(r.phone) + '</td></tr>';
+    }).join('') || '<tr><td colspan="4" class="muted">No matching responses.</td></tr>';
+    $('#contactCount').textContent = rows.length + ' of ' + state.contacts.length + ' responses';
+    $$('th[data-sort]').forEach(function (th) {
+      const active = state.contactSort.key === th.dataset.sort;
+      th.textContent = th.dataset.label + (active ? (state.contactSort.dir > 0 ? ' ↑' : ' ↓') : '');
+    });
+  }
+
+  function exportContactsCsv() {
+    const rows = filteredContacts();
+    const csvCell = function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; };
+    const lines = [['Timestamp', 'Name', 'Email', 'Phone'].join(',')].concat(
+      rows.map(function (r) { return [r.timestamp, r.name, r.email, r.phone].map(csvCell).join(','); })
+    );
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'contact-responses.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ---------- EVENT WIRING ---------- */
+  $('#loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const email = $('#loginEmail').value.trim();
+    const password = $('#loginPassword').value;
+    if (!email || !password) { showMsg('error', 'Enter your email and password.', '#loginError'); return; }
+    const btn = $('#loginBtn');
+    btn.disabled = true;
+    btn.textContent = 'Logging in…';
+    try {
+      const d = await api('login', { email: email, password: password });
+      state.token = d.token;
+      sessionStorage.setItem('pAdminToken', d.token);
+      $('#loginPassword').value = '';
+      await enterApp();
+    } catch (err) {
+      showMsg('error', err.message, '#loginError');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Log in';
+    }
+  });
+
+  $$('.nav-btn[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { showView(b.dataset.view); });
+  });
+
+  $('#logoutBtn').addEventListener('click', logout);
+  $('#profileForm').addEventListener('submit', saveProfile);
+  $('#skillForm').addEventListener('submit', addSkill);
+  $('#passwordForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const current = $('#pw-current').value;
+    const next = $('#pw-new').value;
+    const confirmPw = $('#pw-confirm').value;
+    if (next !== confirmPw) { showMsg('error', 'The new passwords do not match.'); return; }
+    try {
+      await api('changePassword', { currentPassword: current, newPassword: next });
+      e.target.reset();
+      showMsg('success', 'Password changed. Use the new password the next time you log in.');
+    } catch (err) {
+      showMsg('error', err.message);
+    }
+  });
+  $('#contactSearch').addEventListener('input', function (e) { state.contactQuery = e.target.value; renderContacts(); });
+  $('#contactRefresh').addEventListener('click', async function () {
+    try { await refreshContacts(); renderAll(); showMsg('success', 'Responses refreshed.'); }
+    catch (err) { showMsg('error', err.message); }
+  });
+  $('#contactExport').addEventListener('click', exportContactsCsv);
+  $$('th[data-sort]').forEach(function (th) {
+    th.addEventListener('click', function () {
+      const key = th.dataset.sort;
+      state.contactSort = { key: key, dir: state.contactSort.key === key ? -state.contactSort.dir : 1 };
+      renderContacts();
+    });
+  });
+
+  // Forms rendered dynamically (entity forms)
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'entityForm') saveEntity(e);
+  });
+
+  // File pickers in entity forms and profile uploads
+  document.addEventListener('change', function (e) {
+    const t = e.target;
+    if (t.dataset && t.dataset.profileFile) { handleProfileUpload(t); return; }
+    if (t.dataset && t.dataset.pickKey) {
+      state.pending[t.dataset.pickKey] = Array.prototype.slice.call(t.files || []);
+      renderFormFiles(t.dataset.pickKey);
+    }
+  });
+
+  // Action buttons
+  document.addEventListener('click', async function (e) {
+    const t = e.target.closest('[data-action]');
+    if (!t) return;
+    const a = t.dataset.action;
+    if (a === 'logout') return logout();
+    if (a === 'refresh-all') { try { await loadAll(); showMsg('success', 'Refreshed.'); } catch (err) { showMsg('error', err.message); } return; }
+    if (a === 'add') return openForm(t.dataset.entity, null);
+    if (a === 'edit') return openForm(t.dataset.entity, findItem(t.dataset.entity, t.dataset.id));
+    if (a === 'cancel') return closeForm(t.dataset.entity);
+    if (a === 'delete') return deleteItem(t.dataset.entity, t.dataset.id);
+    if (a === 'move') return moveItem(t.dataset.entity, Number(t.dataset.index), Number(t.dataset.dir));
+    if (a === 'remove-file') {
+      state.formFiles[t.dataset.key].splice(Number(t.dataset.idx), 1);
+      renderFormFiles(t.dataset.key);
+      return;
+    }
+    if (a === 'profile-remove') return removeProfileFile(t.dataset.field);
+    if (a && a.indexOf('skill-') === 0) return skillAction(a, t);
+  });
+
+  /* ---------- START ---------- */
+  (async function start() {
+    if (!state.token) return;
+    try {
+      await api('session');
+      await enterApp();
+    } catch (err) {
+      forceLogout();
+    }
+  })();
+
+})();
+</script>
+</body>
+</html>
