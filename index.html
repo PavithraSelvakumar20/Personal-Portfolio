@@ -307,11 +307,6 @@
 
       <div class="contact-strip">
         <div class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>Phone:</span><a id="contactPhone" href="tel:+919962446673">9962446673</a>
-        </div>
-        <span class="contact-divider" aria-hidden="true"></span>
-        <div class="contact-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
           <span>Email:</span><a id="contactEmail" href="mailto:pavithrarevathiselvakumar@gmail.com">pavithrarevathiselvakumar@gmail.com</a>
         </div>
@@ -508,8 +503,6 @@
     <div class="footer-links">
       <a id="footerEmail" href="mailto:pavithrarevathiselvakumar@gmail.com">pavithrarevathiselvakumar@gmail.com</a>
       <span aria-hidden="true">•</span>
-      <a id="footerPhone" href="tel:+919962446673">9962446673</a>
-      <span aria-hidden="true">•</span>
       <a id="footerLinkedIn" href="https://www.linkedin.com/in/pavithra-s-861881303" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <p class="footer-copy">© 2026 Pavithra S. All rights reserved.</p>
@@ -544,7 +537,6 @@
     name: "Pavithra S.",
     intro: "I'm a BCA graduate currently pursuing an MBA in Finance and Business Analytics. I enjoy exploring the intersection of finance, business and technology, turning information into meaningful insights and continuously learning along the way.",
     email: "pavithrarevathiselvakumar@gmail.com",
-    phone: "9962446673",
     linkedin: "https://www.linkedin.com/in/pavithra-s-861881303"
   };
 
@@ -621,17 +613,11 @@
     const name = profile.name || DEFAULTS.name;
     const intro = profile.intro || DEFAULTS.intro;
     const email = profile.email || DEFAULTS.email;
-    const phone = profile.phone || DEFAULTS.phone;
     const linkedIn = safeUrl(profile.linkedin) || DEFAULTS.linkedin;
-    const telHref = 'tel:' + phone.replace(/[^\d+]/g, '');
 
     $('#heroName').textContent = "Hi, I'm " + name;
     $('#heroIntro').textContent = intro;
 
-    $('#contactPhone').textContent = phone;
-    $('#contactPhone').href = telHref;
-    $('#footerPhone').textContent = phone;
-    $('#footerPhone').href = telHref;
     $('#contactEmail').textContent = email;
     $('#contactEmail').href = 'mailto:' + email;
     $('#footerEmail').textContent = email;
@@ -750,6 +736,17 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  /** Emoji shown on each skill category card, matched by the category name. */
+  function skillEmoji(name) {
+    const n = String(name || '').toLowerCase();
+    if (n.indexOf('soft') !== -1) return '💬';
+    if (n.indexOf('technical') !== -1) return '💻';
+    if (n.indexOf('business') !== -1) return '💼';
+    if (n.indexOf('leadership') !== -1) return '👥';
+    if (n.indexOf('personal') !== -1) return '🌱';
+    return '⭐';
+  }
+
   function renderSkills(categories) {
     const box = $('#skillsGrid');
     if (!categories || !categories.length) {
@@ -759,7 +756,7 @@
     box.innerHTML = categories.map(function (cat) {
       const chips = (cat.skills || []).map(function (s) { return '<span class="chip">' + esc(s.name) + '</span>'; }).join('');
       return '<article class="skill-card">' +
-        '<div class="skill-card-header"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>' +
+        '<div class="skill-card-header"><span class="icon-box" aria-hidden="true" style="font-size:20px;">' + skillEmoji(cat.name) + '</span>' +
         '<h3>' + esc(cat.name) + '</h3></div>' +
         '<div class="skill-chips">' + chips + '</div></article>';
     }).join('');
